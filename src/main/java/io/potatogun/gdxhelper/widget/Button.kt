@@ -53,7 +53,6 @@ class Button(x: Widget.DimensionSupplier, y: Widget.DimensionSupplier, width: Wi
 	constructor(x: Float, y: Float, width: Float, height: Float = 25f, caption: String, skin: Skin, tint: Color = Color.WHITE, onClick: Runnable = {}) : this({ x }, { y }, { width }, { height }, caption, skin, tint, onClick);
 
 	init {
-		val accessKeyMatch = Regex("[&]([A-Za-z])");
 		this.accessKey = accessKeyMatch.find(caption)?.value?.get(1)?.uppercaseChar();
 		this.caption = caption.replaceFirst(accessKeyMatch, "$1");
 	}
@@ -152,6 +151,10 @@ class Button(x: Widget.DimensionSupplier, y: Widget.DimensionSupplier, width: Wi
 	 */
 	fun disable() {
 		isEnabled = false;
+	}
+
+	companion object {
+		private val accessKeyMatch = Regex("[&]([A-Za-z])");
 	}
 
 	/**
