@@ -3,7 +3,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 
 plugins {
-	kotlin("jvm") version "2.4.20"
+	kotlin("jvm") version "2.5.0"
 	id("org.jetbrains.dokka-javadoc") version "2.2.0"
 }
 
@@ -34,6 +34,7 @@ tasks.withType<KotlinCompile>().configureEach {
 
 		// Windows XP 호환성
 		jvmTarget.set(JvmTarget.JVM_1_8)
+		freeCompilerArgs.add("-Xallow-pre-17-runtime-jdk")
 
 		// 최적화 (-Xstring-concat=indy는 현재 미적용)
 		freeCompilerArgs.addAll(listOf("-Xlambdas=indy", "-Xstring-concat=indy", "-Xno-call-assertions", "-Xno-receiver-assertions", "-Xno-source-debug-extension"))
