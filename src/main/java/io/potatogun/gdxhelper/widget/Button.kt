@@ -193,9 +193,9 @@ class Button(x: Widget.DimensionSupplier, y: Widget.DimensionSupplier, width: Wi
 
 		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color) : this(normal, hover, pressed, disabled, captionColor, captionColor, captionColor, DEFAULT_DISABLED_CAPTION_COLOR, null, null, null);
 
-		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color, hoverCaptionColor: Color, pressedCaptionColor: Color, disabledCaptionColor: Color, font: BitmapFont?) : this(normal, hover, pressed, disabled, captionColor, hoverCaptionColor, pressedCaptionColor, disabledCaptionColor, font, null, null);
-
 		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color, hoverCaptionColor: Color, pressedCaptionColor: Color, disabledCaptionColor: Color) : this(normal, hover, pressed, disabled, captionColor, hoverCaptionColor, pressedCaptionColor, disabledCaptionColor, null, null, null);
+
+		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color, hoverCaptionColor: Color, pressedCaptionColor: Color, disabledCaptionColor: Color, font: BitmapFont?) : this(normal, hover, pressed, disabled, captionColor, hoverCaptionColor, pressedCaptionColor, disabledCaptionColor, font, null, null);
 
 		init {
 			if(font == null) {
