@@ -84,11 +84,12 @@ class Button(x: Widget.DimensionSupplier, y: Widget.DimensionSupplier, width: Wi
 		if(pointer != currentPointer) return false;
 		isPressed = false;
 		currentPointer = -1;
-		if(isMouseOver(x, y))
+		if(isMouseOver(x, y)) {
+			skin.releaseSound?.play();
 			onClick.run();
-		else
+		} else {
 			isHover = false;
-		skin.releaseSound?.play();
+		}
 		return true;
 	}
 
