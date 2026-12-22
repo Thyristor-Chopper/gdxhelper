@@ -1,5 +1,6 @@
 package io.potatogun.gdxhelper.widget;
 
+import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.NinePatch;
@@ -73,6 +74,7 @@ class Button(x: Widget.DimensionSupplier, y: Widget.DimensionSupplier, width: Wi
 		if(!isMouseOver(x, y)) return false;
 		isPressed = true;
 		currentPointer = pointer;
+		skin.pressSound?.play();
 		return true;
 	}
 
@@ -86,6 +88,7 @@ class Button(x: Widget.DimensionSupplier, y: Widget.DimensionSupplier, width: Wi
 			onClick.run();
 		else
 			isHover = false;
+		skin.releaseSound?.play();
 		return true;
 	}
 
@@ -169,25 +172,29 @@ class Button(x: Widget.DimensionSupplier, y: Widget.DimensionSupplier, width: Wi
 	 * @property pressedCaptionColor  누르고 있을 때 단추 글자 색
 	 * @property disabledCaptionColor 비활성화된 단추 글자 색
 	 * @param    font                 단추 글자 글꼴 - 이 글꼴은 종료 시 개발자가 수동으로 dispose해야 한다.
+	 * @property pressSound           단추를 눌렀을 때의 효과음
+	 * @property releaseSound         단추를 놓았을 때의 효과음
 	 */
-	class Skin(@JvmField val normal: NinePatch, @JvmField val hover: NinePatch, @JvmField val pressed: NinePatch, @JvmField val disabled: NinePatch, @JvmField val captionColor: Color, @JvmField val hoverCaptionColor: Color, @JvmField val pressedCaptionColor: Color, @JvmField val disabledCaptionColor: Color, font: BitmapFont?) : Disposable {
+	class Skin(@JvmField val normal: NinePatch, @JvmField val hover: NinePatch, @JvmField val pressed: NinePatch, @JvmField val disabled: NinePatch, @JvmField val captionColor: Color, @JvmField val hoverCaptionColor: Color, @JvmField val pressedCaptionColor: Color, @JvmField val disabledCaptionColor: Color, font: BitmapFont?, @JvmField val pressSound: Sound?, @JvmField val releaseSound: Sound?) : Disposable {
 		/**
 		 * 단추의 글꼴
 		 */
 		@JvmField val font: BitmapFont;
 		@JvmField @JvmSynthetic internal val fontDisposable: Boolean;
 
-		constructor(normal: NinePatch) : this(normal, normal, normal, normal, DEFAULT_CAPTION_COLOR, DEFAULT_CAPTION_COLOR, DEFAULT_CAPTION_COLOR, DEFAULT_DISABLED_CAPTION_COLOR, null);
+		constructor(normal: NinePatch) : this(normal, normal, normal, normal, DEFAULT_CAPTION_COLOR, DEFAULT_CAPTION_COLOR, DEFAULT_CAPTION_COLOR, DEFAULT_DISABLED_CAPTION_COLOR, null, null, null);
 
-		constructor(normal: NinePatch, captionColor: Color) : this(normal, normal, normal, normal, captionColor, captionColor, captionColor, DEFAULT_DISABLED_CAPTION_COLOR, null);
+		constructor(normal: NinePatch, captionColor: Color) : this(normal, normal, normal, normal, captionColor, captionColor, captionColor, DEFAULT_DISABLED_CAPTION_COLOR, null, null, null);
 
-		constructor(normal: NinePatch, captionColor: Color, hoverCaptionColor: Color, pressedCaptionColor: Color, disabledCaptionColor: Color) : this(normal, normal, normal, normal, captionColor, hoverCaptionColor, pressedCaptionColor, disabledCaptionColor, null);
+		constructor(normal: NinePatch, captionColor: Color, hoverCaptionColor: Color, pressedCaptionColor: Color, disabledCaptionColor: Color) : this(normal, normal, normal, normal, captionColor, hoverCaptionColor, pressedCaptionColor, disabledCaptionColor, null, null, null);
 
-		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch) : this(normal, hover, pressed, disabled, DEFAULT_CAPTION_COLOR, DEFAULT_CAPTION_COLOR, DEFAULT_CAPTION_COLOR, DEFAULT_DISABLED_CAPTION_COLOR, null);
+		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch) : this(normal, hover, pressed, disabled, DEFAULT_CAPTION_COLOR, DEFAULT_CAPTION_COLOR, DEFAULT_CAPTION_COLOR, DEFAULT_DISABLED_CAPTION_COLOR, null, null, null);
 
-		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color) : this(normal, hover, pressed, disabled, captionColor, captionColor, captionColor, DEFAULT_DISABLED_CAPTION_COLOR, null);
+		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color) : this(normal, hover, pressed, disabled, captionColor, captionColor, captionColor, DEFAULT_DISABLED_CAPTION_COLOR, null, null, null);
 
-		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color, hoverCaptionColor: Color, pressedCaptionColor: Color, disabledCaptionColor: Color) : this(normal, hover, pressed, disabled, captionColor, hoverCaptionColor, pressedCaptionColor, disabledCaptionColor, null);
+		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color, hoverCaptionColor: Color, pressedCaptionColor: Color, disabledCaptionColor: Color, font: BitmapFont?) : this(normal, hover, pressed, disabled, captionColor, hoverCaptionColor, pressedCaptionColor, disabledCaptionColor, font, null, null);
+
+		constructor(normal: NinePatch, hover: NinePatch, pressed: NinePatch, disabled: NinePatch, captionColor: Color, hoverCaptionColor: Color, pressedCaptionColor: Color, disabledCaptionColor: Color) : this(normal, hover, pressed, disabled, captionColor, hoverCaptionColor, pressedCaptionColor, disabledCaptionColor, null, null, null);
 
 		init {
 			if(font == null) {
