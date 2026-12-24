@@ -83,9 +83,16 @@ object Input {
 	const val D = GdxInput.Keys.D;
 	const val P = GdxInput.Keys.P;
 	const val R = GdxInput.Keys.R;
+	const val PLUS = GdxInput.Keys.PLUS;
+	const val NUMPAD_PLUS = GdxInput.Keys.NUMPAD_ADD;
+	const val MINUS = GdxInput.Keys.MINUS;
+	const val NUMPAD_MINUS = GdxInput.Keys.NUMPAD_SUBTRACT;
+	const val EQUALS = GdxInput.Keys.EQUALS;
 	const val DELETE = GdxInput.Keys.FORWARD_DEL;
 	const val BACKTICK = GdxInput.Keys.GRAVE;
 	const val SHIFT_LEFT = GdxInput.Keys.SHIFT_LEFT;
+	const val SHIFT_RIGHT = GdxInput.Keys.SHIFT_RIGHT;
+	const val CTRL = GdxInput.Keys.CONTROL_LEFT;
 	const val BACK = GdxInput.Keys.BACK;
 	const val LEFT_MOUSE = GdxInput.Buttons.LEFT;
 	const val RIGHT_MOUSE = GdxInput.Buttons.RIGHT;

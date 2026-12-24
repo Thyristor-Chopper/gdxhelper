@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 import io.potatogun.gdxhelper.Game;
 import io.potatogun.gdxhelper.TaskQueue;
+import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.collections.WeakMutableSet;
 import io.potatogun.gdxhelper.util.JavaOnly;
 import io.potatogun.gdxhelper.util.getGameInstance;
@@ -31,6 +32,21 @@ open class WorldProjector(font: BitmapFont? = null) : Screen(font) {
 	 */
 	val isProjecting: Boolean
 		inline get() = (projectingWorld != null);
+	private var dimensionMultiplier = 1.0;
+	/**
+	 * 확대, 축소 비율 (1 = 100%)
+	 */
+	var zoomLevel: Double
+		get() = 1.0 / dimensionMultiplier;
+		set(value) {
+			dimensionMultiplier = 1.0 / value;
+			updateViewport();
+			projectingWorld?.updateCamera();
+		};
+	var viewportWidth = Window.width * dimensionMultiplier.toFloat()
+		private set;
+	var viewportHeight = Window.height * dimensionMultiplier.toFloat()
+		private set;
 
 	@OptIn(JavaOnly::class)
 	@SinceKotlin("9999.9")  // 여기서 @JavaOnly를 쓰면 코틀린 내에서 그냥 Screen()를 호출할 때 이 생성자를 호출하려고 시도하면서 에러 남...
@@ -91,7 +107,13 @@ open class WorldProjector(font: BitmapFont? = null) : Screen(font) {
 
 	override fun resize(width: Int, height: Int) {
 		super.resize(width, height);
+		updateViewport();
 		projectingWorld?.updateCamera();
+	}
+
+	private inline fun updateViewport() {
+		viewportWidth = Window.width * dimensionMultiplier.toFloat();
+		viewportHeight = Window.height * dimensionMultiplier.toFloat();
 	}
 
 	// 일반적으로 월드가 아닌 뷰어 자체의 배경은 없다(그려봤자 월드의 배경이 반투명하지 않는 이상 월드의 배경에 가려질 것이다).

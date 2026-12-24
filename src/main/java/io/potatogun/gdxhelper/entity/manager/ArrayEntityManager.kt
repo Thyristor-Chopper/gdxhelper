@@ -3,7 +3,6 @@ package io.potatogun.gdxhelper.entity.manager;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Array as GdxArray;
 
-import io.potatogun.gdxhelper.Window;
 import io.potatogun.gdxhelper.collections.View;
 import io.potatogun.gdxhelper.collections.createView;
 import io.potatogun.gdxhelper.entity.Entity;
@@ -32,10 +31,9 @@ abstract class ArrayEntityManager @JvmOverloads constructor(capacity: Int, order
 		if(allEntities.size == 0) return;
 		if(!initWorld()) return;
 
-		val halfScreenWidth = Window.width * 0.5f;
-		val halfScreenHeight = Window.height * 0.5f;
-
 		val world = this.world;
+		val halfScreenWidth = world.viewportWidth * 0.5f;
+		val halfScreenHeight = world.viewportHeight * 0.5f;
 		val offsetX = world.cameraX;
 		val offsetY = world.cameraY;
 

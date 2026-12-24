@@ -74,6 +74,10 @@ abstract class World(@JvmField val width: Float, @JvmField val height: Float, @J
 	 */
 	@get:JvmSynthetic internal var isDisposed = false
 		private set;
+	val viewportWidth: Float
+		get() = camera.viewportWidth;
+	val viewportHeight: Float
+		get() = camera.viewportHeight;
 
 	/**
 	 * 설정 빌더를 사용하여 월드를 생성한다.
@@ -185,8 +189,14 @@ abstract class World(@JvmField val width: Float, @JvmField val height: Float, @J
 	 * 화면 크기에 맞게 카메라를 갱신한다.
 	 */
 	private inline fun updateViewport() {
-		camera.viewportWidth = Window.width;
-		camera.viewportHeight = Window.height;
+		val projector = this.projector;
+		if(projector == null) {
+			camera.viewportWidth = Window.width;
+			camera.viewportHeight = Window.height;
+		} else {
+			camera.viewportWidth = projector.viewportWidth;
+			camera.viewportHeight = projector.viewportHeight;
+		}
 	}
 
 	// ────────────────────────────────────────────────────────
