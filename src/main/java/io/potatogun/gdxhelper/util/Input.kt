@@ -83,6 +83,8 @@ object Input {
 	const val D = GdxInput.Keys.D;
 	const val P = GdxInput.Keys.P;
 	const val R = GdxInput.Keys.R;
+	const val NUM_0 = GdxInput.Keys.NUM_0;
+	const val NUMPAD_0 = GdxInput.Keys.NUMPAD_0;
 	const val PLUS = GdxInput.Keys.PLUS;
 	const val NUMPAD_PLUS = GdxInput.Keys.NUMPAD_ADD;
 	const val MINUS = GdxInput.Keys.MINUS;
