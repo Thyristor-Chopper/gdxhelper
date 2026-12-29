@@ -51,3 +51,15 @@ inline fun <T> GdxArray<T>.ensureFullCapacity(capacity: Int) {
 	if(capacity > items.size)  // backing array의 크기가 원하는 크기보다 작을 때만 실행. 디컴파일해서 확인한 결과 getter 메쏘드가 아닌 jvm arraylength 바이트코드를 쓰는 .length 접근으로 바뀐다.
 		ensureCapacity(capacity - size);  // ensureCapacity는 backing array의 크기가 아닌 현재 항목의 크기 기준으로 동작.
 }
+
+/**
+ * ArraySupplier가 없는 배열의 특정 값을 backing array에 직접 접근하는 방식으로 빠르게 접근한다. 자바에서는 의미가 없다(Array#get과 오버헤드 차이가 없다).
+ *
+ * 포트란, 베이직의 배열처럼 arr(5)처럼 사용한다.
+ */
+@JvmSynthetic
+inline operator fun <T> GdxArray<T>.invoke(index: Int): T {
+	@Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN")
+	val items = this.items as Array<Object>;
+	return items[index] as T;
+}
