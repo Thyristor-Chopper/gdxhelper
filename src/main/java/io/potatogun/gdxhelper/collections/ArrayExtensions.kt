@@ -59,8 +59,7 @@ inline fun <T> GdxArray<T>.ensureFullCapacity(capacity: Int) {
  */
 @JvmSynthetic inline operator fun <T> GdxArray<T>.invoke(index: Int): T {
 	@Suppress("PLATFORM_CLASS_MAPPED_TO_KOTLIN")
-	val items = this.items as Array<Object>? as Array<Object>;  // 그냥 'this.items as Array<Object>'라고만 하면 이 미친 컴파일러가 Intrinsics.checkNotNull를 삽입해서
-	return items[index] as T;
+	return (this.items as Array<Object>? as Array<Object>)[index] as T;  // 그냥 'this.items as Array<Object>'라고만 하면 이 미친 컴파일러가 Intrinsics.checkNotNull를 삽입해서
 }
 
 /**
