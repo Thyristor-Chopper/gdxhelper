@@ -8,6 +8,7 @@ import com.badlogic.gdx.utils.LongSet;
 import com.badlogic.gdx.utils.Pool;
 
 import io.potatogun.gdxhelper.Window;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.pools.ArrayPool;
 import io.potatogun.gdxhelper.pools.IdentitySetPool;
@@ -62,7 +63,7 @@ class SpatialGrid(capacity: Int, private val tileSize: Float) : ArrayEntityManag
 		// 제거 큐 처리
 		if(removeQueue.size > 0) {
 			for(i in 0 until removeQueue.size) {
-				val entity = removeQueue.items[i];
+				val entity = removeQueue(i);
 				val hashes = tilesOfEntity.remove(entity);
 				if(hashes != null) {
 					val iterator = hashes.iterator();
@@ -85,7 +86,7 @@ class SpatialGrid(capacity: Int, private val tileSize: Float) : ArrayEntityManag
 		// 추가 큐 처리
 		if(addQueue.size > 0) {
 			for(i in 0 until addQueue.size) {
-				val entity = addQueue.items[i];
+				val entity = addQueue(i);
 				val hashes = hashPool.obtain();
 				calculateTileHashes(entity, hashes);
 
@@ -164,7 +165,7 @@ class SpatialGrid(capacity: Int, private val tileSize: Float) : ArrayEntityManag
 				val hash = (tileX.toLong() shl 32) or (tileY.toLong() and 0xffffffffL);
 				val entities = entitiesOfTile[hash] ?: continue;
 				for(i in 0 until entities.size) {
-					val entity = entities.items[i];
+					val entity = entities(i);
 					if(entity !== base && visited.add(entity))
 						output.add(entity);
 				}
@@ -178,7 +179,7 @@ class SpatialGrid(capacity: Int, private val tileSize: Float) : ArrayEntityManag
 		// Entity#setWorld를 했는데 새 월드를 한 번도 연 적이 없어서 update가 되지 않아 실제로는 추가되지 않고 고립되는 상황 방지
 		if(addQueue.size > 0)
 			for(i in 0 until addQueue.size) {
-				val entity = addQueue.items[i];
+				val entity = addQueue(i);
 				entity.dispose();
 			}
 	}

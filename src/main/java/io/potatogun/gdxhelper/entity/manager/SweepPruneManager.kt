@@ -3,6 +3,7 @@ package io.potatogun.gdxhelper.entity.manager;
 import com.badlogic.gdx.utils.Array as GdxArray;
 import com.badlogic.gdx.utils.FloatArray;
 
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.util.abs;
 
@@ -30,33 +31,33 @@ class SweepPruneManager @JvmOverloads constructor(capacity: Int, nearbyThreshold
 		// when 문 쓰면 쓸 데 없이 WhenMappings가 생겨서
 		if(axis == Axis.Y) {
 			for(i in 1 until size) {
-				val entity = allEntities.items[i];
+				val entity = allEntities(i);
 				val y = entity.y;
 				var j = i - 1;
-				while(j >= 0 && allEntities.items[j].y > y) {
-					allEntities.items[j + 1] = allEntities.items[j];
+				while(j >= 0 && allEntities(j).y > y) {
+					allEntities.items[j + 1] = allEntities(j);
 					j--;
 				}
 				allEntities.items[j + 1] = entity;
 			}
 
 			for(i in 0 until size)
-				keys.items[i] = allEntities.items[i].y;
+				keys.items[i] = allEntities(i).y;
 		} else {
 			for(i in 1 until size) {
-				val entity = allEntities.items[i];
+				val entity = allEntities(i);
 				val x = entity.x;
 				// 빌어먹을 코틀린 왜 for(초기식; 조건식; 증감식) 문법 없어 확 그냥
 				var j = i - 1;
-				while(j >= 0 && allEntities.items[j].x > x) {
-					allEntities.items[j + 1] = allEntities.items[j];
+				while(j >= 0 && allEntities(j).x > x) {
+					allEntities.items[j + 1] = allEntities(j);
 					j--;
 				}
 				allEntities.items[j + 1] = entity;
 			}
 
 			for(i in 0 until size)
-				keys.items[i] = allEntities.items[i].x;
+				keys.items[i] = allEntities(i).x;
 		}
 	}
 
@@ -71,7 +72,7 @@ class SweepPruneManager @JvmOverloads constructor(capacity: Int, nearbyThreshold
 
 		var i = lowerBound(baseKey - nearbyThreshold, size);
 		while(i < size && keys.items[i] <= maxKey) {
-			val entity = allEntities.items[i];
+			val entity = allEntities(i);
 			if(entity !== base && abs(entity.x - x) <= nearbyThreshold && abs(entity.y - y) <= nearbyThreshold && entity.distanceTo(base) <= nearbyThreshold)
 				output.add(entity);
 			i++;

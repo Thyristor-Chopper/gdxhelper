@@ -75,7 +75,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 	override fun commit() {
 		if(removeQueue.size > 0) {
 			for(i in 0 until removeQueue.size) {
-				val entity = removeQueue.items[i];
+				val entity = removeQueue(i);
 				entityNodeMap.remove(entity)?.let { node ->
 					node.entities.removeValue(entity, true);
 					node.merge();
@@ -87,7 +87,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 
 		if(addQueue.size > 0) {
 			for(i in 0 until addQueue.size) {
-				val entity = addQueue.items[i];
+				val entity = addQueue(i);
 				root.insert(entity);
 				allEntities.add(entity);
 			}
@@ -141,7 +141,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 		// Entity#setWorld를 했는데 새 월드를 한 번도 연 적이 없어서 update가 되지 않아 실제로는 추가되지 않고 고립되는 상황 방지
 		if(addQueue.size > 0)
 			for(i in 0 until addQueue.size) {
-				val entity = addQueue.items[i];
+				val entity = addQueue(i);
 				entity.dispose();
 			}
 	}
@@ -208,7 +208,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 				entities.clone(existing);
 				entities.clear();
 				for(i in 0 until existing.size) {
-					val entity = existing.items[i];
+					val entity = existing(i);
 					val child = getFittingChild(children, entity);
 					if(child != null) {
 						child.insert(entity);
@@ -223,7 +223,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 
 		fun getFittingChild(children: GdxArray<Node>, entity: Entity): Node? {
 			val index = (if(entity.x >= midX) 1 else 0) or (if(entity.y >= midY) 2 else 0);
-			val child = children.items[index];
+			val child = children(index);
 			return if(child.contains(entity)) child else null;
 		}
 
@@ -241,16 +241,16 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 				if(children != null) {
 					var total = node.entities.size;
 					for(i in 0 until children.size) {
-						val child = children.items[i];
+						val child = children(i);
 						if(child.children != null) return;
 						total += child.entities.size;
 					}
 					if(total > maxNodeEntities / 2) return;
 
 					for(i in 0 until children.size) {
-						val child = children.items[i];
+						val child = children(i);
 						for(j in 0 until child.entities.size) {
-							val entity = child.entities.items[j];
+							val entity = child.entities(j);
 							node.entities.add(entity);
 							entityNodeMap.put(entity, node);
 						}
@@ -267,7 +267,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 			if(depth > 0 && (qx1 < looseX0 || qx0 > looseX1 || qy1 < looseY0 || qy0 > looseY1)) return;
 
 			for(i in 0 until entities.size) {
-				val e = entities.items[i];
+				val e = entities(i);
 				if(e !== entity && e.distanceTo(entity) <= nearbyThreshold)
 					output.add(e);
 			}

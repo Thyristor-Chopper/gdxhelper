@@ -3,6 +3,7 @@ package io.potatogun.gdxhelper.timer;
 import com.badlogic.gdx.utils.Array as GdxArray;
 import com.badlogic.gdx.utils.IdentitySet;
 
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.collections.toArray;
 import io.potatogun.gdxhelper.util.ArraySuppliers;
 import io.potatogun.gdxhelper.util.Updatable;
@@ -58,7 +59,7 @@ class TimerManager @JvmOverloads constructor(private val condition: BooleanSuppl
 
 		// 각 타이머 갱신
 		for(i in 0 until iterableClone.size) {
-			val timer = iterableClone.items[i];
+			val timer = iterableClone(i);
 			val condition = timer.condition;
 			if(condition == null || condition.getAsBoolean()) {
 				timer.update(delta);

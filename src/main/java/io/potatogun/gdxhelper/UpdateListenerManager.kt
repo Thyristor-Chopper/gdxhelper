@@ -5,6 +5,7 @@ import com.badlogic.gdx.utils.Array as GdxArray;
 import com.badlogic.gdx.utils.Disposable;
 
 import io.potatogun.gdxhelper.collections.WeakMutableSet;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.collections.toArray;
 import io.potatogun.gdxhelper.util.ArraySuppliers;
 import io.potatogun.gdxhelper.util.Updatable;
@@ -35,7 +36,7 @@ class UpdateListenerManager(private val game: ApplicationListener) : Updatable, 
 		if(listeners.isEmpty()) return;
 		listeners.toArray(iterableClone);
 		for(i in 0 until iterableClone.size) {
-			val listener = iterableClone.items[i];
+			val listener = iterableClone(i);
 			val condition = conditions.get(listener);
 			if(condition == null || condition.test(listener, game))
 				listener.update(delta);

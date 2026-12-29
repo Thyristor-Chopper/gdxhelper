@@ -5,6 +5,7 @@ import com.badlogic.gdx.utils.ArraySupplier;
 import com.badlogic.gdx.utils.Disposable;
 import com.badlogic.gdx.utils.Pool;
 
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.util.Updatable;
 
 class TaskQueue : Updatable, Disposable {
@@ -36,7 +37,7 @@ class TaskQueue : Updatable, Disposable {
 		if(tasks.size <= 0) return;
 
 		for(i in 0 until tasks.size) {
-			val task = tasks.items[i];
+			val task = tasks(i);
 			task.run();
 			taskPool.free(task);
 		}
@@ -47,7 +48,7 @@ class TaskQueue : Updatable, Disposable {
 		if(postQueue.size <= 0) return;
 
 		for(i in 0 until postQueue.size) {
-			val task = postQueue.items[i];
+			val task = postQueue(i);
 			tasks.add(task);
 		}
 		postQueue.clear();
@@ -56,14 +57,14 @@ class TaskQueue : Updatable, Disposable {
 	override fun dispose() {
 		if(tasks.size > 0)
 			for(i in 0 until tasks.size) {
-				val task = tasks.items[i];
+				val task = tasks(i);
 				taskPool.free(task);
 			}
 		tasks.clear();
 
 		if(postQueue.size > 0)
 			for(i in 0 until postQueue.size) {
-				val task = postQueue.items[i];
+				val task = postQueue(i);
 				taskPool.free(task);
 			}
 		postQueue.clear();

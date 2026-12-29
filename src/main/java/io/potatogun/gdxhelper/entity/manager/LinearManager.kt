@@ -2,6 +2,7 @@ package io.potatogun.gdxhelper.entity.manager;
 
 import com.badlogic.gdx.utils.Array as GdxArray;
 
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.util.ArraySuppliers;
 
@@ -48,7 +49,7 @@ open class LinearManager @JvmOverloads constructor(capacity: Int, @JvmField prot
 		// 제거 큐 처리
 		if(removeQueue.size > 0) {
 			for(i in 0 until removeQueue.size) {
-				val entity = removeQueue.items[i];
+				val entity = removeQueue(i);
 				allEntities.removeValue(entity, true);
 			}
 			removeQueue.clear();
@@ -57,7 +58,7 @@ open class LinearManager @JvmOverloads constructor(capacity: Int, @JvmField prot
 		// 추가 큐 처리
 		if(addQueue.size > 0) {
 			for(i in 0 until addQueue.size) {
-				val entity = addQueue.items[i];
+				val entity = addQueue(i);
 				allEntities.add(entity);
 			}
 			addQueue.clear();
@@ -73,7 +74,7 @@ open class LinearManager @JvmOverloads constructor(capacity: Int, @JvmField prot
 	override fun getNearby(base: Entity, output: GdxArray<Entity>) {
 		output.clear();
 		for(i in 0 until allEntities.size) {
-			val entity = allEntities.items[i];
+			val entity = allEntities(i);
 			if(entity !== base && entity.distanceTo(base) <= nearbyThreshold)
 				output.add(entity);
 		}
@@ -85,7 +86,7 @@ open class LinearManager @JvmOverloads constructor(capacity: Int, @JvmField prot
 		// Entity#setWorld를 했는데 새 월드를 한 번도 연 적이 없어서 update가 되지 않아 실제로는 추가되지 않고 고립되는 상황 방지
 		if(addQueue.size > 0)
 			for(i in 0 until addQueue.size) {
-				val entity = addQueue.items[i];
+				val entity = addQueue(i);
 				entity.dispose();
 			}
 	}

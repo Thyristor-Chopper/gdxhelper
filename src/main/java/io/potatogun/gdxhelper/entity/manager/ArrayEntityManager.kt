@@ -5,6 +5,7 @@ import com.badlogic.gdx.utils.Array as GdxArray;
 
 import io.potatogun.gdxhelper.collections.View;
 import io.potatogun.gdxhelper.collections.createView;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.util.ArraySuppliers;
 import io.potatogun.gdxhelper.util.max2;
@@ -38,7 +39,7 @@ abstract class ArrayEntityManager @JvmOverloads constructor(capacity: Int, order
 		val offsetY = world.cameraY;
 
 		for(i in 0 until allEntities.size) {
-			val entity = allEntities.items[i];
+			val entity = allEntities(i);
 			// 보이는 개체만 그리기 (자원 낭비 감소)
 			val maxLength = max2(entity.width, entity.height);
 			val entityX = entity.x;
@@ -56,7 +57,7 @@ abstract class ArrayEntityManager @JvmOverloads constructor(capacity: Int, order
 			val isFrozen = (world is Freezable && world.isFrozen);
 
 			for(i in 0 until allEntities.size) {
-				val entity = allEntities.items[i];
+				val entity = allEntities(i);
 				if(!isFrozen || entity.isUpdatableWhileFrozen)
 					entity.update(delta);
 				entity.forceUpdate(delta);
@@ -70,7 +71,7 @@ abstract class ArrayEntityManager @JvmOverloads constructor(capacity: Int, order
 		if(::world.isInitialized) return true;
 
 		for(i in 0 until allEntities.size) {
-			val entity = allEntities.items[i];
+			val entity = allEntities(i);
 			val world = entity.world;
 			if(world != null) {
 				this.world = world;
@@ -82,6 +83,6 @@ abstract class ArrayEntityManager @JvmOverloads constructor(capacity: Int, order
 
 	override fun dispose() {
 		for(i in 0 until allEntities.size)
-			allEntities.items[i].dispose();
+			allEntities(i).dispose();
 	}
 }

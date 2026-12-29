@@ -7,6 +7,7 @@ import com.badlogic.gdx.utils.Array as GdxArray;
 import com.badlogic.gdx.utils.Disposable;
 
 import io.potatogun.gdxhelper.collections.WeakMutableSet;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.collections.toArray;
 import io.potatogun.gdxhelper.screen.Screen;
 import io.potatogun.gdxhelper.util.ArraySuppliers;
@@ -111,8 +112,8 @@ object InputListeners : InputProcessor, Disposable {
 		var processed = false;
 		inputListeners.toArray(iterableClone);
 		for(i in 0 until iterableClone.size) {
-			val listener = iterableClone.items[i];
-			val condition = listenerConditions.get(listener);
+			val listener = iterableClone(i);
+			val condition = listenerConditions[listener];
 			val conditionMet = condition == null || condition.test(listener, game);
 			val listenable = (listener !is Screen || activeScreenListeners.contains(listener) || game.screen === listener);
 			if(listenable && conditionMet)

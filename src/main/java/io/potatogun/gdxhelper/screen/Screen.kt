@@ -14,6 +14,7 @@ import com.badlogic.gdx.utils.viewport.ScreenViewport;
 
 import io.potatogun.gdxhelper.InputListeners;
 import io.potatogun.gdxhelper.Window;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.collections.toArray;
 import io.potatogun.gdxhelper.util.ArraySuppliers;
 import io.potatogun.gdxhelper.util.InputListener;
@@ -165,7 +166,7 @@ abstract class Screen(font: BitmapFont? = null) : ScreenAdapter(), InputListener
 		if(widgets.size <= 0) return;
 		widgets.toArray(iterableClone);
 		for(i in 0 until iterableClone.size) {
-			val widget = iterableClone.items[i];
+			val widget = iterableClone(i);
 			widget.update(delta);
 		}
 		iterableClone.clear();
@@ -302,7 +303,7 @@ abstract class Screen(font: BitmapFont? = null) : ScreenAdapter(), InputListener
 		var processed = false;
 		listenableWidgets.toArray(iterableClone);
 		for(i in 0 until iterableClone.size) {
-			val widget = iterableClone.items[i];
+			val widget = iterableClone(i);
 			if(widget !is InputListener) continue;
 			processed = callback(widget) || processed;
 		}
