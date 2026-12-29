@@ -57,8 +57,8 @@ abstract class Entity(world: World? = null, val name: String, x: Float = 0f, y: 
 			}
 
 			// 등록됐다면 월드 이동 (1)
-			if(wasRegistered)
-				previousWorld!!.entities.remove(this);  // wasRegistered이 참이 되는 조건은 위를 보면 알겠지만 previousWorld가 not null여야 함
+			if(wasRegistered && previousWorld != null)  // wasRegistered이 참이 되는 조건은 위를 보면 알겠지만 previousWorld가 not null여야 함 (Intrinsics.checkNotNull이 생기는 거 때문에 넣음)
+				previousWorld.entities.remove(this);
 
 			// 새 월드 할당
 			field = newWorld;

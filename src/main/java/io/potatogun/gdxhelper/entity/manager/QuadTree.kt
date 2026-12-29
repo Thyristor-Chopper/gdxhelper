@@ -195,26 +195,30 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 			val node2 = nodePool.obtain(x + halfWidth, y, halfWidth, halfHeight, childDepth, this);
 			val node3 = nodePool.obtain(x, y + halfHeight, halfWidth, halfHeight, childDepth, this);
 			val node4 = nodePool.obtain(x + halfWidth, y + halfHeight, halfWidth, halfHeight, childDepth, this);
+
 			if(children == null)
 				children = childrenPool.obtain();
 			else
-				children!!.clear();
-			children!!.add(node1, node2, node3, node4);
+				children?.clear();
 
-			val existing = entityArrayPool.obtain();
-			entities.clone(existing);
-			entities.clear();
-			for(i in 0 until existing.size) {
-				val entity = existing.items[i];
-				val child = getFittingChild(children!!, entity);
-				if(child != null) {
-					child.insert(entity);
-				} else {
-					entities.add(entity);
-					entityNodeMap.put(entity, this);
+			this.children?.let { children ->  // Intrinsics.checkNotNull 삽입 방지
+				children.add(node1, node2, node3, node4);
+
+				val existing = entityArrayPool.obtain();
+				entities.clone(existing);
+				entities.clear();
+				for(i in 0 until existing.size) {
+					val entity = existing.items[i];
+					val child = getFittingChild(children, entity);
+					if(child != null) {
+						child.insert(entity);
+					} else {
+						entities.add(entity);
+						entityNodeMap.put(entity, this);
+					}
 				}
-			}
-			entityArrayPool.free(existing);
+				entityArrayPool.free(existing);
+			};
 		}
 
 		fun getFittingChild(children: GdxArray<Node>, entity: Entity): Node? {
