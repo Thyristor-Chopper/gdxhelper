@@ -5,7 +5,7 @@ import com.badlogic.gdx.utils.Array as GdxArray;
 
 import kotlin.random.Random;
 
-inline fun <T> GdxArray<T>.randomOrNull(): T? = if(size == 0) null else this[Random.nextInt(size)];
+inline fun <T> GdxArray<T>.randomOrNull(): T? = if(size == 0) null else this(Random.nextInt(size));
 
 /**
  * 배열에 대한 읽기 전용 뷰를 생성한다.
@@ -24,7 +24,7 @@ inline fun <T> GdxArray<T>.createView(): ArrayView<T> = ArrayView<T>(this);
 fun <T> GdxArray<T>.clone(): GdxArray<T> {
 	val output = GdxArray<T>(ordered, size);
 	for(i in 0 until size)
-		output.add(this[i]);
+		output.add(this(i));
 	return output;
 }
 
@@ -37,7 +37,7 @@ fun <T> GdxArray<T>.clone(output: GdxArray<T>) {
 	output.ensureFullCapacity(size);
 	output.clear();
 	for(i in 0 until size)
-		output.add(this[i]);
+		output.add(this(i));
 }
 
 /**

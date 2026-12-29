@@ -5,6 +5,7 @@ import com.badlogic.gdx.utils.IdentityMap;
 import com.badlogic.gdx.utils.Pool;
 
 import io.potatogun.gdxhelper.collections.clone;
+import io.potatogun.gdxhelper.collections.invoke;
 import io.potatogun.gdxhelper.entity.Entity;
 import io.potatogun.gdxhelper.pools.ArrayPool;
 import io.potatogun.gdxhelper.util.ArraySuppliers;
@@ -204,7 +205,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 			entities.clone(existing);
 			entities.clear();
 			for(i in 0 until existing.size) {
-				val entity = existing[i];
+				val entity = existing.items[i];
 				val child = getFittingChild(children!!, entity);
 				if(child != null) {
 					child.insert(entity);
@@ -269,7 +270,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 
 			children?.let {
 				for(i in 0 until it.size) {
-					val child = it[i];
+					val child = it(i);
 					child.query(entity, qx0, qy0, qx1, qy1, output);
 				}
 			};
