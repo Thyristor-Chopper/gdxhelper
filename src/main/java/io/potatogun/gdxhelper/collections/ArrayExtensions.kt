@@ -62,3 +62,12 @@ inline fun <T> GdxArray<T>.ensureFullCapacity(capacity: Int) {
 	val items = this.items as Array<Object>? as Array<Object>;  // 그냥 'this.items as Array<Object>'라고만 하면 이 미친 컴파일러가 Intrinsics.checkNotNull를 삽입해서
 	return items[index] as T;
 }
+
+/**
+ * ArraySupplier가 없는 2차원 배열의 특정 값을 backing array에 직접 접근하는 방식으로 메쏘드 호출 오버헤드 없이 빠르게 접근한다. 자바에서는 인라인화가 안 돼 의미가 없다(Array#get과 오버헤드 차이가 없다).
+ *
+ * 포트란, 베이직의 배열처럼 arr(452, 455)처럼 사용한다.
+ */
+@JvmSynthetic inline operator fun <T> GdxArray<GdxArray<T>>.invoke(i: Int, j: Int): T {
+	return this(i)(j);
+}
