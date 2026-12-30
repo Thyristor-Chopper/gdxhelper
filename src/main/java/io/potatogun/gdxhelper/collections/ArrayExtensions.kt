@@ -17,7 +17,7 @@ inline fun <T> GdxArray<T>.randomOrNull(): T? = if(size == 0) null else this(Ran
 inline fun <T> GdxArray<T>.createView(): ArrayView<T> = ArrayView<T>(this);
 
 /**
- * 배열의 모든 원소를 지정한 배열로 복사한다.(각 원소는 얕은 복사)
+ * 배열의 모든 원소를 새 배열로 복사한다.(각 원소는 얕은 복사)
  *
  * @return 복사된 배열
  */
@@ -31,7 +31,7 @@ fun <T> GdxArray<T>.clone(): GdxArray<T> {
 /**
  * 배열의 모든 원소를 지정한 배열로 복사한다.(각 원소는 얕은 복사)
  *
- * @param output   대상 배열
+ * @param output 대상 배열
  */
 fun <T> GdxArray<T>.clone(output: GdxArray<T>) {
 	output.ensureFullCapacity(size);
@@ -53,9 +53,9 @@ inline fun <T> GdxArray<T>.ensureFullCapacity(capacity: Int) {
 }
 
 /**
- * ArraySupplier가 없는 배열의 특정 값을 backing array에 직접 접근하는 방식으로 메쏘드 호출 오버헤드 없이 빠르게 접근한다. 자바에서는 인라인화가 안 돼 의미가 없다(Array#get과 오버헤드 차이가 없다).
+ * ArraySupplier가 없는 배열의 특정 값을 backing array에 직접 접근하는 방식으로 메쏘드 호출 오버헤드 없이 빠르게 접근한다. 배열 바운드 검사도 없다. 자바에서는 인라인화가 안 돼 의미가 없다(Array#get과 오버헤드 차이가 크지 않다).
  *
- * 포트란, 베이직의 배열처럼 arr(5)처럼 사용한다.
+ * 포트란, 베이직의 배열처럼 arr(5)처럼 사용한다. (사실 get 메쏘드가 이미 있고 확장함수 우선순위가 낮아서 이렇게 만든 거)
  */
 @JvmSynthetic inline operator fun <T> GdxArray<T>.invoke(index: Int): T {
 	// 설명: 자바의 '(T) ((Object[]) array.items)[i]'와 같은 동작을 해서 ClassCastException을 회피한다.
@@ -66,7 +66,7 @@ inline fun <T> GdxArray<T>.ensureFullCapacity(capacity: Int) {
 }
 
 /**
- * ArraySupplier가 없는 2차원 배열의 특정 값을 backing array에 직접 접근하는 방식으로 메쏘드 호출 오버헤드 없이 빠르게 접근한다. 자바에서는 인라인화가 안 돼 의미가 없다(Array#get과 오버헤드 차이가 없다).
+ * ArraySupplier가 없는 2차원 배열의 특정 값을 backing array에 직접 접근하는 방식으로 메쏘드 호출 오버헤드 없이 빠르게 접근한다. 배열 바운드 검사도 없다. 자바에서는 인라인화가 안 돼 의미가 없다(Array#get과 오버헤드 차이가 크지 않다).
  *
  * 포트란, 베이직의 배열처럼 arr(452, 455)처럼 사용한다.
  */
