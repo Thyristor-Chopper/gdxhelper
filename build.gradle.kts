@@ -36,7 +36,8 @@ tasks.withType<KotlinCompile>().configureEach {
 		jvmTarget.set(JvmTarget.JVM_1_8)
 
 		// 최적화 (-Xstring-concat=indy는 현재 미적용)
-		freeCompilerArgs.addAll(listOf("-Xlambdas=indy", "-Xstring-concat=indy", "-Xno-call-assertions", "-Xno-param-assertions", "-Xno-receiver-assertions", "-Xno-source-debug-extension"))
+		// -Xno-param-assertions는 이건 라이브러리니까 안전을 위해 생략
+		freeCompilerArgs.addAll(listOf("-Xlambdas=indy", "-Xstring-concat=indy", "-Xno-call-assertions", "-Xno-receiver-assertions", "-Xno-source-debug-extension"))
 		freeCompilerArgs.addAll(listOf("-Xwarning-level=NOTHING_TO_INLINE:disabled", "-Xwarning-level=UNCHECKED_CAST:disabled"))
 
 		// SinceKotlin 트릭으로 자바 전용 API를 코틀린에서만 숨길 때 나오는 경고 죽이기
