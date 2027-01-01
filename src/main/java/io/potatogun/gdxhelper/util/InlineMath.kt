@@ -1,4 +1,4 @@
-@file:JvmName("Math")
+@file:JvmName("InlineMath")
 @file:JvmSynthetic
 package io.potatogun.gdxhelper.util;
 
