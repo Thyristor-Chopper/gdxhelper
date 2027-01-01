@@ -11,11 +11,10 @@ import java.util.function.Consumer;
 /**
  * 선형 목록에서 모두 관리하는 기초적인 개체 관리자이자 reference implementation 역할을 한다.
  *
- * @param    capacity        처음 개체 목록 크기
- * @property nearbyThreshold getNearby에서 사용할 가깝다의 기준
- * @param    ordered         개체 등록 순서 보장 여부
+ * @param capacity 처음 개체 목록 크기
+ * @param ordered  개체 등록 순서 보장 여부
  */
-open class LinearManager @JvmOverloads constructor(capacity: Int, @JvmField protected val nearbyThreshold: Float, ordered: Boolean = false) : ArrayEntityManager(capacity, ordered) {
+open class LinearManager @JvmOverloads constructor(capacity: Int, ordered: Boolean = false) : ArrayEntityManager(capacity, ordered) {
 	private val addQueue = GdxArray<Entity>(false, 8, ArraySuppliers.entity);
 	private val removeQueue = GdxArray<Entity>(false, 8, ArraySuppliers.entity);
 
@@ -65,17 +64,17 @@ open class LinearManager @JvmOverloads constructor(capacity: Int, @JvmField prot
 		}
 	}
 
-	override fun getNearby(base: Entity): GdxArray<Entity> {
+	override fun getNearby(base: Entity, maxDistance: Float): GdxArray<Entity> {
 		val output = GdxArray<Entity>(false, allEntities.size, ArraySuppliers.entity);
-		getNearby(base, output);
+		getNearby(base, maxDistance, output);
 		return output;
 	}
 
-	override fun getNearby(base: Entity, output: GdxArray<Entity>) {
+	override fun getNearby(base: Entity, maxDistance: Float, output: GdxArray<Entity>) {
 		output.clear();
 		for(i in 0 until allEntities.size) {
 			val entity = allEntities(i);
-			if(entity !== base && entity.distanceTo(base) <= nearbyThreshold)
+			if(entity !== base && entity.distanceTo(base) <= maxDistance)
 				output.add(entity);
 		}
 	}

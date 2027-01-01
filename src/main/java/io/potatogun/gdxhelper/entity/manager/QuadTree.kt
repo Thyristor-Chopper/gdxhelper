@@ -20,11 +20,10 @@ import io.potatogun.gdxhelper.util.min2;
  * @param    capacity        처음 개체 목록 크기
  * @param    width           월드의 너비
  * @param    height          월드의 높이
- * @property nearbyThreshold getNearby에서 사용할 가깝다의 기준
  * @property maxNodeEntities 각 트리 노드당 최대 개체 수
  * @property maxDepth        트리의 최대 깊이
  */
-class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThreshold: Float, private val maxNodeEntities: Int, private val maxDepth: Int) : ArrayEntityManager(capacity) {
+class QuadTree(capacity: Int, width: Float, height: Float, private val maxNodeEntities: Int, private val maxDepth: Int) : ArrayEntityManager(capacity) {
 	private val addQueue = GdxArray<Entity>(false, 8, ArraySuppliers.entity);
 	private val removeQueue = GdxArray<Entity>(false, 8, ArraySuppliers.entity);
 	private val entityNodeMap = IdentityMap<Entity, Node>(capacity);
@@ -115,16 +114,16 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 			node.merge(target);
 	}
 
-	override fun getNearby(base: Entity): GdxArray<Entity> {
+	override fun getNearby(base: Entity, maxDistance: Float): GdxArray<Entity> {
 		val output = GdxArray<Entity>(false, allEntities.size, ArraySuppliers.entity);
-		getNearby(base, output);
+		getNearby(base, maxDistance, output);
 		return output;
 	}
 
-	override fun getNearby(base: Entity, output: GdxArray<Entity>) {
+	override fun getNearby(base: Entity, maxDistance: Float, output: GdxArray<Entity>) {
 		output.clear();
 
-		val halfLength = max2(base.width, base.height) * 0.5f + nearbyThreshold;
+		val halfLength = max2(base.width, base.height) * 0.5f + maxDistance;
 		val entityX = base.x;
 		val entityY = base.y;
 		val qx0 = entityX - halfLength;
@@ -132,7 +131,7 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 		val qx1 = entityX + halfLength;
 		val qy1 = entityY + halfLength;
 
-		root.query(base, qx0, qy0, qx1, qy1, output);
+		root.query(base, qx0, qy0, qx1, qy1, maxDistance, output);
 	}
 
 	override fun dispose() {
@@ -263,19 +262,19 @@ class QuadTree(capacity: Int, width: Float, height: Float, private val nearbyThr
 			}
 		}
 
-		fun query(entity: Entity, qx0: Float, qy0: Float, qx1: Float, qy1: Float, output: GdxArray<Entity>) {
+		fun query(entity: Entity, qx0: Float, qy0: Float, qx1: Float, qy1: Float, maxDistance: Float, output: GdxArray<Entity>) {
 			if(depth > 0 && (qx1 < looseX0 || qx0 > looseX1 || qy1 < looseY0 || qy0 > looseY1)) return;
 
 			for(i in 0 until entities.size) {
 				val e = entities(i);
-				if(e !== entity && e.distanceTo(entity) <= nearbyThreshold)
+				if(e !== entity && e.distanceTo(entity) <= maxDistance)
 					output.add(e);
 			}
 
 			children?.let {
 				for(i in 0 until it.size) {
 					val child = it(i);
-					child.query(entity, qx0, qy0, qx1, qy1, output);
+					child.query(entity, qx0, qy0, qx1, qy1, maxDistance, output);
 				}
 			};
 		}

@@ -140,16 +140,16 @@ class SpatialGrid(capacity: Int, private val tileSize: Float) : ArrayEntityManag
 		tilesOfEntity.put(entity, newHashes);
 	}
 
-	override fun getNearby(base: Entity): GdxArray<Entity> {
+	override fun getNearby(base: Entity, maxDistance: Float): GdxArray<Entity> {
 		val output = GdxArray<Entity>(false, allEntities.size, ArraySuppliers.entity);
-		getNearby(base, output);
+		getNearby(base, maxDistance, output);
 		return output;
 	}
 
-	override fun getNearby(base: Entity, output: GdxArray<Entity>) {
+	override fun getNearby(base: Entity, maxDistance: Float, output: GdxArray<Entity>) {
 		output.clear();
 
-		val outerRange = 1;
+		val outerRange = (maxDistance / tileSize).toInt() + 1;
 		val maxHalfLength = max2(base.width, base.height) * 0.5f;
 
 		val entityX = base.x;
@@ -167,7 +167,8 @@ class SpatialGrid(capacity: Int, private val tileSize: Float) : ArrayEntityManag
 				for(i in 0 until entities.size) {
 					val entity = entities(i);
 					if(entity !== base && visited.add(entity))
-						output.add(entity);
+						if(base.distanceTo(entity) <= maxDistance)
+							output.add(entity);
 				}
 			}
 		visitedPool.free(visited);

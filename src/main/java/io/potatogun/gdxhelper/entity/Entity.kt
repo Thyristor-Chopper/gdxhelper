@@ -261,7 +261,7 @@ abstract class Entity(world: World? = null, val name: String, x: Float = 0f, y: 
 	 * @param other 대상 개체
 	 * @return 떨어진 거리
 	 */
-	fun distanceTo(other: Entity): Float = position.distanceTo(other.position);
+	inline fun distanceTo(other: Entity): Float = position.distanceTo(other.position);
 
 	/**
 	 * 회전 각도를 구한다.

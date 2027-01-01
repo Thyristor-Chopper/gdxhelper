@@ -101,7 +101,7 @@ fun EntityManager.getClosest(entity: Entity): Entity? {
 		val e = view[i];
 		if(e === entity) continue;
 		val distance = e.distanceTo(entity);
-		if(distance < minDistance) {
+		if(distance <= minDistance) {
 			minDistance = distance;
 			closest = e;
 		}
@@ -129,7 +129,7 @@ fun EntityManager.getClosest(entity: Entity): Entity? {
 		val e = view[i];
 		if(e !== entity && condition(e)) {
 			val distance = e.distanceTo(entity);
-			if(distance < minDistance) {
+			if(distance <= minDistance) {
 				minDistance = distance;
 				closest = e;
 			}
@@ -155,10 +155,10 @@ fun EntityManager.getClosest(entity: Entity, condition: Predicate<Entity>): Enti
  * @param entity 기준 개체
  * @return 개체 (없으면 null)
  */
-@JvmSynthetic inline fun <reified T : Entity> EntityManager.getClosestOf(entity: Entity): T? = getClosestOf(entity, T::class.java);
+@JvmSynthetic inline fun <reified T : Entity> EntityManager.getClosestOf(entity: Entity): T? = getClosestOf<T>(entity) { true };
 
 /**
- * 지정한 종류의 개체들 중 지정한 개체로부터 가장 가까운 것을 반환한다. 
+ * 지정한 종류의 개체들 중 지정한 개체로부터 가장 가까운 것을 반환한다. (자바 전용)
  *
  * @param type   개체 종류
  * @param entity 기준 개체
@@ -173,7 +173,7 @@ fun <T : Entity> EntityManager.getClosestOf(entity: Entity, type: Class<T>): T? 
 		val e = view[i];
 		if(e === entity || !type.isInstance(e)) continue;
 		val distance = e.distanceTo(entity);
-		if(distance < minDistance) {
+		if(distance <= minDistance) {
 			minDistance = distance;
 			closest = e as T;
 		}
@@ -201,7 +201,7 @@ fun <T : Entity> EntityManager.getClosestOf(entity: Entity, type: Class<T>): T? 
 		val e = view[i];
 		if(e !== entity && e is T && condition(e)) {
 			val distance = e.distanceTo(entity);
-			if(distance < minDistance) {
+			if(distance <= minDistance) {
 				minDistance = distance;
 				closest = e;
 			}
@@ -211,7 +211,7 @@ fun <T : Entity> EntityManager.getClosestOf(entity: Entity, type: Class<T>): T? 
 }
 
 /**
- * 지정한 종류와 조건의 개체들 중 지정한 개체로부터 가장 가까운 것을 반환한다. 
+ * 지정한 종류와 조건의 개체들 중 지정한 개체로부터 가장 가까운 것을 반환한다. (자바 전용)
  *
  * 위 코틀린 버전 getClosestOf과 하는 게 똑같지만 type를 reified type로 넘기는 게 어려워서 어쩔 수 없이 이렇게 했다. 중복을 제거하는 다른 방법이 있긴 하지만 type.isInstance 사용이 강제되어 e is T를 못 쓴다. 이 정도 두 번 밖에 안 되는 중복 정도는 그냥 참고 넘어가길 바란다.
  *
@@ -229,7 +229,7 @@ fun <T : Entity> EntityManager.getClosestOf(entity: Entity, type: Class<T>, cond
 		val e = view[i];
 		if(e !== entity && type.isInstance(e) && condition.test(e as T)) {
 			val distance = e.distanceTo(entity);
-			if(distance < minDistance) {
+			if(distance <= minDistance) {
 				minDistance = distance;
 				closest = e;
 			}

@@ -10,11 +10,10 @@ import io.potatogun.gdxhelper.util.abs;
 /**
  * 축 정렬 목록을 유지하는 Sweep & Prune 방식 개체 관리자
  *
- * @param    capacity        처음 개체 목록 크기
- * @param    nearbyThreshold getNearby에서 사용할 가깝다의 기준
- * @property axis            정렬 기준 축
+ * @param    capacity 처음 개체 목록 크기
+ * @property axis     정렬 기준 축
  */
-class SweepPruneManager @JvmOverloads constructor(capacity: Int, nearbyThreshold: Float, private val axis: Axis = Axis.X) : LinearManager(capacity, nearbyThreshold, true) {
+class SweepPruneManager @JvmOverloads constructor(capacity: Int, private val axis: Axis = Axis.X) : LinearManager(capacity, true) {
 	private val keys = FloatArray(capacity);
 
 	override fun update(delta: Float) {
@@ -61,19 +60,19 @@ class SweepPruneManager @JvmOverloads constructor(capacity: Int, nearbyThreshold
 		}
 	}
 
-	override fun getNearby(base: Entity, output: GdxArray<Entity>) {
+	override fun getNearby(base: Entity, maxDistance: Float, output: GdxArray<Entity>) {
 		output.clear();
 
 		val x = base.x;
 		val y = base.y;
 		val baseKey = if(axis == Axis.Y) y else x;
-		val maxKey = baseKey + nearbyThreshold;
+		val maxKey = baseKey + maxDistance;
 		val size = allEntities.size;
 
-		var i = lowerBound(baseKey - nearbyThreshold, size);
+		var i = lowerBound(baseKey - maxDistance, size);
 		while(i < size && keys.items[i] <= maxKey) {
 			val entity = allEntities(i);
-			if(entity !== base && abs(entity.x - x) <= nearbyThreshold && abs(entity.y - y) <= nearbyThreshold && entity.distanceTo(base) <= nearbyThreshold)
+			if(entity !== base && abs(entity.x - x) <= maxDistance && abs(entity.y - y) <= maxDistance && entity.distanceTo(base) <= maxDistance)
 				output.add(entity);
 			i++;
 		}
