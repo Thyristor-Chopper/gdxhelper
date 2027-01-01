@@ -43,7 +43,7 @@ import io.potatogun.gdxhelper.collections.toCharMap;
 	return options;
 }
 
-private inline fun parseArgument(argument: String, args: Array<String>, length: Int, i: Int, options: ObjectMap<String, String>) {
+private inline fun parseArgument(argument: String, args: Array<String>, length: Int, i: Int, options: ObjectMap<String, String>) {  // parseArguments에서 그냥 두 군데 복붙했을 수도 있어서 인라인
 	val key: String;
 	val value: String;
 	val equalsIndex = argument.indexOf('=');

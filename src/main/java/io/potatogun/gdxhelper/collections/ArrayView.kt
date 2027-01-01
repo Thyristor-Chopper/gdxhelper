@@ -76,7 +76,7 @@ class ArrayView<T>(private val array: GdxArray<T>) : View<T> {
 		addToArray(output);
 	}
 
-	// toArray 두 군데에서 공통적으로 쓰는 두 줄밖에 안 되는 코드라 인라인이고 소스 코드상 중복 제거가 목적이다.
+	// toArray 두 군데에서 공통적으로 쓰는 두 줄밖에 안 되는 코드라 인라인이고 소스 코드상으로만 중복 제거가 목적이다.
 	private inline fun addToArray(destination: GdxArray<T>) {
 		for(i in 0 until array.size)
 			destination.add(array(i));

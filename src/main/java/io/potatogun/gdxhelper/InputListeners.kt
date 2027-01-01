@@ -4,7 +4,6 @@ import com.badlogic.gdx.ApplicationListener;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputProcessor;
 import com.badlogic.gdx.utils.Array as GdxArray;
-import com.badlogic.gdx.utils.Disposable;
 
 import io.potatogun.gdxhelper.collections.WeakMutableSet;
 import io.potatogun.gdxhelper.collections.invoke;
@@ -20,7 +19,7 @@ import java.util.WeakHashMap;
 /**
  * 입력 감시자 관리자
  */
-object InputListeners : InputProcessor, Disposable {
+object InputListeners : InputProcessor {
 	// 입력 이벤트 감지기 관련
 	private val inputListeners = WeakMutableSet<InputListener>();
 	private val listenerConditions = WeakHashMap<InputListener, ListenerCondition>();
@@ -123,7 +122,7 @@ object InputListeners : InputProcessor, Disposable {
 		return processed;
 	}
 
-	override fun dispose() {
+	fun reset() {
 		inputListeners.clear();
 		listenerConditions.clear();
 		activeScreenListeners.clear();

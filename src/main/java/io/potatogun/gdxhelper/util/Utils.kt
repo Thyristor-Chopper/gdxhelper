@@ -38,8 +38,7 @@ inline fun parseSeconds(seconds: Int): String = parseSeconds(seconds, "'", "\"")
  * @return 변환된 문자열
  */
 @JvmOverloads inline fun parseSeconds(seconds: Int, minutesSuffix: String, secondsSuffix: String, separator: String = " "): String {
-	if(seconds < 60) return "${seconds}$secondsSuffix";
-	return "${seconds / 60}$minutesSuffix$separator${seconds % 60}$secondsSuffix";
+	return if(seconds < 60) "${seconds}$secondsSuffix" else "${seconds / 60}$minutesSuffix$separator${seconds % 60}$secondsSuffix";
 }
 
 /**
@@ -53,8 +52,6 @@ inline fun parseSeconds(seconds: Int): String = parseSeconds(seconds, "'", "\"")
  * @throws IllegalArgumentException 색 값이 잘못된 경우
  */
 @JvmOverloads inline fun rgb(r: Int, g: Int, b: Int, a: Float = 1.0f): Color {
-	if(r > 255 || g > 255 || b > 255 || r < 0 || g < 0 || b < 0 || a > 1f || a < 0f)
-		throw IllegalArgumentException("invalid color value");
 	return Color(r / 255f, g / 255f, b / 255f, a);
 }
 

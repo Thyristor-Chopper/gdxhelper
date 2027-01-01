@@ -22,9 +22,7 @@ open class ArrayPool<T> @JvmOverloads constructor(private val capacity: Int, pri
 	 *
 	 * @param capacity 필요한 배열 크기
 	 */
-	inline fun obtain(capacity: Int): GdxArray<T> = obtain().apply {
-		ensureFullCapacity(capacity);
-	};
+	inline fun obtain(capacity: Int): GdxArray<T> = obtain().apply { ensureFullCapacity(capacity) };
 
 	override fun reset(array: GdxArray<T>) {
 		if(autoClear)

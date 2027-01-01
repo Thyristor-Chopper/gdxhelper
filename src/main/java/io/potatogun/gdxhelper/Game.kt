@@ -78,7 +78,7 @@ abstract class Game : GdxGame(), Updatable {
 	override fun dispose() {
 		super.dispose();
 		updateListeners.dispose();
-		InputListeners.dispose();
+		InputListeners.reset();
 		taskQueue.dispose();
 	}
 }

@@ -188,7 +188,7 @@ abstract class World(@JvmField val width: Float, @JvmField val height: Float, @J
 	/**
 	 * 화면 크기에 맞게 카메라를 갱신한다.
 	 */
-	private inline fun updateViewport() {
+	private inline fun updateViewport() {  // 호출처 두 군데에 직접 복붙했을 수도 있어서 인라인
 		val projector = this.projector;
 		if(projector == null) {
 			camera.viewportWidth = Window.width;
