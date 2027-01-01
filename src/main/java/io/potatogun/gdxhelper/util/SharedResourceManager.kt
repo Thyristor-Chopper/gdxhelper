@@ -27,7 +27,7 @@ abstract class SharedResourceManager<T : Disposable> @JvmOverloads constructor(p
 			sharedResources.add(resource);
 			shared.put(id, lazyOf(resource));
 		} else {
-			shared.put(id, lazy {
+			shared.put(id, lazy(LazyThreadSafetyMode.NONE) {
 				val resource = (if(isSound(path)) loadSound(pathPrefix + path) else loadTexture(pathPrefix + path)) as T;
 				sharedResources.add(resource);
 
