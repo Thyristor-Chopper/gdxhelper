@@ -32,7 +32,8 @@ open class WorldProjector(font: BitmapFont? = null) : Screen(font) {
 	 */
 	val isProjecting: Boolean
 		inline get() = (projectingWorld != null);
-	private var dimensionMultiplier = 1f;
+	var dimensionMultiplier = 1f
+		private set;
 	/**
 	 * 확대, 축소 비율 (1 = 100%)
 	 */

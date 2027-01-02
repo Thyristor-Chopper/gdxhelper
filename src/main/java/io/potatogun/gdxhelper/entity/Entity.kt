@@ -304,19 +304,16 @@ abstract class Entity(world: World? = null, val name: String, x: Float = 0f, y: 
 	 */
 	fun rotateToCursor() {
 		val world = level;
-		val cameraX: Float;
-		val cameraY: Float;
-		if(world != null) {
-			cameraX = world.cameraX;
-			cameraY = world.cameraY;
-		} else {
-			cameraX = 0f;
-			cameraY = 0f;
-		}
-		// 샷건 내 360도 구현 참고함
-		val x = Input.mouseX.toFloat();
-		val y = Input.mouseY.toFloat();
-		rotation = toDegrees(atan2((Window.height - y) - (this.y - cameraY + Window.height * 0.5f), x - (this.x - cameraX + Window.width * 0.5f)).toDouble()).toFloat() - 90f;
+		val projector = world?.projector;
+		if(projector == null) return;
+		val cameraX = world.cameraX;
+		val cameraY = world.cameraY;
+		val multiplier = projector.dimensionMultiplier;
+		val width = projector.viewportWidth;
+		val height = projector.viewportHeight;
+		val x = Input.mouseX.toFloat() * multiplier;
+		val y = Input.mouseY.toFloat() * multiplier;
+		rotation = toDegrees(atan2((height - y) - (this.y - cameraY + height * 0.5f), x - (this.x - cameraX + width * 0.5f)).toDouble()).toFloat() - 90f;
 	}
 
 	/**
