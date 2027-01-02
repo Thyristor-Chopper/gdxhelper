@@ -8,6 +8,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.Array as GdxArray;
+import com.badlogic.gdx.utils.CharArray;
 import com.badlogic.gdx.utils.Sort;
 import com.badlogic.gdx.utils.TimeUtils;
 
@@ -42,6 +43,40 @@ inline fun parseSeconds(seconds: Int): String = parseSeconds(seconds, "'", "\"")
 }
 
 /**
+ * 초를 X' XX''로 변환한다.
+ *
+ * @param seconds 초
+ * @param output  변환된 문자열
+ */
+inline fun parseSeconds(seconds: Int, output: CharArray) = parseSeconds(seconds, "'", "\"", output = output);
+
+/**
+ * 초를 X분 X초로 변환한다.
+ *
+ * @param seconds       초
+ * @param minutesSuffix 분 표기
+ * @param secondsSuffix 초 표기
+ * @param separator     분과 초 사이의 구분자
+ * @param output        변환된 문자열
+ * @param append        문자열을 안 덮어쓸지의 여부
+ */
+@JvmOverloads fun parseSeconds(seconds: Int, minutesSuffix: String, secondsSuffix: String, separator: String = " ", output: CharArray, append: Boolean = false) {
+	if(!append)
+		output.clear();
+
+	if(seconds < 60) {
+		output.append(seconds);
+		output.append(secondsSuffix);
+	} else {
+		output.append(seconds / 60);
+		output.append(minutesSuffix);
+		output.append(separator);
+		output.append(seconds % 60);
+		output.append(secondsSuffix);
+	}
+}
+
+/**
  * R, G, B 값을 받아 Color 객체로 변환한다.
  *
  * @param r 빨강 (0~255)
@@ -70,7 +105,7 @@ inline fun parseSeconds(seconds: Int): String = parseSeconds(seconds, "'", "\"")
  * @param width 텍스트 상자의 크기, 0은 자동 (오른쪽이나 가운데 정렬 시 반드시 필요, 이때는 0 불가)
  * @param align 글자 정렬(없으면 왼쪽 정렬)
  */
-@JvmOverloads fun drawText(batch: SpriteBatch, font: BitmapFont, text: String, x: Float, y: Float, color: Color = Color.WHITE, scale: Float = 1f, width: Float = 0f, align: Int = Align.left) {
+@JvmOverloads fun drawText(batch: SpriteBatch, font: BitmapFont, text: CharSequence, x: Float, y: Float, color: Color = Color.WHITE, scale: Float = 1f, width: Float = 0f, align: Int = Align.left) {
 	val skipBatch = batch.isDrawing();
 	font.color = color;
 	font.data.setScale(scale);

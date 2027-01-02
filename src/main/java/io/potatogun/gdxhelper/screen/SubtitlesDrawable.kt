@@ -21,7 +21,7 @@ interface SubtitlesDrawable {
 	 *
 	 * @param message 표시할 내용
 	 */
-	fun drawSubtitles(message: String) {
+	fun drawSubtitles(message: CharSequence) {
 		drawSubtitles(message, subtitlesDuration, subtitlesColor);
 	}
 
@@ -31,7 +31,7 @@ interface SubtitlesDrawable {
 	 * @param message  표시할 내용
 	 * @param duration 표시 시간(초)
 	 */
-	fun drawSubtitles(message: String, duration: Float) {
+	fun drawSubtitles(message: CharSequence, duration: Float) {
 		drawSubtitles(message, duration, subtitlesColor);
 	}
 
@@ -41,7 +41,7 @@ interface SubtitlesDrawable {
 	 * @param message 표시할 내용
 	 * @param color   글자 색
 	 */
-	fun drawSubtitles(message: String, color: Color) {
+	fun drawSubtitles(message: CharSequence, color: Color) {
 		drawSubtitles(message, subtitlesDuration, color);
 	}
 
@@ -52,5 +52,5 @@ interface SubtitlesDrawable {
 	 * @param duration 표시 시간(초)
 	 * @param color    글자 색
 	 */
-	fun drawSubtitles(message: String, duration: Float, color: Color);
+	fun drawSubtitles(message: CharSequence, duration: Float, color: Color);
 }

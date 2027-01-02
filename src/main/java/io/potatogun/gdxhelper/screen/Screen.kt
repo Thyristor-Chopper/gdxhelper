@@ -276,7 +276,7 @@ abstract class Screen(font: BitmapFont? = null) : ScreenAdapter(), InputListener
 	 * @param width 텍스트 상자의 크기, 0은 자동 (오른쪽이나 가운데 정렬 시 반드시 필요, 이때는 0 불가)
 	 * @param align 글자 정렬(없으면 왼쪽 정렬)
 	 */
-	@JvmOverloads fun drawText(text: String, x: Float, y: Float, color: Color = Color.WHITE, scale: Float = 1f, width: Float = 0f, align: Int = Align.left) {
+	@JvmOverloads fun drawText(text: CharSequence, x: Float, y: Float, color: Color = Color.WHITE, scale: Float = 1f, width: Float = 0f, align: Int = Align.left) {
 		drawText(batch, font, text, x, y, color, scale, width, align);
 	}
 

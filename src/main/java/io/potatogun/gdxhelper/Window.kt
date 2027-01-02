@@ -49,8 +49,8 @@ object Window {
 	 *
 	 * @param title 전체 제목
 	 */
-	@JvmStatic inline fun setTitle(title: String) {
-		Gdx.graphics.setTitle(title);
+	@JvmStatic inline fun setTitle(title: CharSequence) {
+		Gdx.graphics.setTitle(if(title is String) title else title.toString());
 	}
 
 	fun setFixedSize(width: Int, height: Int) {
